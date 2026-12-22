@@ -1,0 +1,35 @@
+
+name: Automatic ZIP Extraction
+
+on:
+  push:
+    paths:
+      - '**/*.zip'
+      - '*.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP files
+        run: |
+          find . -type f -iname "*.zip" -not -path "./.git/*" | while read file; do
+            folder="${file%.*}"
+            mkdir -p "$folder"
+            unzip -o "$file" -d "$folder"
+          done
+
+      - name: Save extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --cached --quiet || git commit -m "Automatically extract ZIP"
+          git push
