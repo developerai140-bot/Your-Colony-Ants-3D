@@ -1,5 +1,5 @@
 
-name: Automatically Extract ZIP
+name: Auto Extract ZIP
 
 on:
   push:
@@ -10,26 +10,27 @@ permissions:
   contents: write
 
 jobs:
-  unzip:
+  extract:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Download repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - name: Extract ZIP files
         run: |
-          find . -name "*.zip" -not -path "./.git/*" | while read file; do
-            folder="${file%.zip}"
-            mkdir -p "$folder"
-            unzip -o "$file" -d "$folder"
+          find . -type f -name "*.zip" -not -path "./.git/*" | while read file; do
+            unzip -o "$file" -d .
             rm "$file"
           done
 
-      - name: Save extracted files
+      - name: Upload extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "Automatically extract ZIP files" || exit 0
           git push
+
