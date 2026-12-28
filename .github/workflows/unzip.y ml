@@ -1,3 +1,4 @@
+
 name: Unzip archive
 
 on:
@@ -13,17 +14,17 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
-        with:
-          token: ${{ secrets.PUSH_TOKEN }}
 
       - name: Extract any zip in root
         run: |
           shopt -s nullglob
           zips=(*.zip)
+
           if [ ${#zips[@]} -eq 0 ]; then
             echo "No zip files found"
             exit 0
           fi
+
           for z in "${zips[@]}"; do
             unzip -o "$z"
             rm -f "$z"
@@ -33,6 +34,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
-          git commit -m "Unzip game files" || exit 0
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+
+          git commit -m "Unzip game files"
           git push
