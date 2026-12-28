@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --bg-dark: #181a1f;
+  --panel-bg: rgba(24, 27, 33, 0.94);
+  --panel-surface: rgba(34, 38, 46, 0.96);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --accent-amber: #f59e0b;
+  --accent-amber-deep: #d97706;
+  --accent-green: #22c55e;
+  --accent-red: #ef4444;
+  --text-main: #f4f5f7;
+  --text-muted: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #1e242d;
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.font-display {
+  font-family: 'Montserrat', 'Arial Black', 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars inside modal panels */
+.perekup-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.perekup-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.perekup-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.45);
+  border-radius: 3px;
+}
+
+.perekup-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.7);
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Перекуп 3D",
+  "description": "3D симулятор перекупа: открытый мир, физика авто, осмотр повреждений, торг, тюнинг, гаджеты, недвижимость, найм сотрудников и развитие бизнеса.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
