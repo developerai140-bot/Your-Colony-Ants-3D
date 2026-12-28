@@ -1,14 +1,21 @@
 name: Unzip archive
+
 on:
   push:
     branches: [ main ]
+
+permissions:
+  contents: write
+
 jobs:
   unzip:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
+
     steps:
       - uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.PUSH_TOKEN }}
+
       - name: Extract any zip in root
         run: |
           shopt -s nullglob
@@ -21,6 +28,7 @@ jobs:
             unzip -o "$z"
             rm -f "$z"
           done
+
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
@@ -28,4 +36,3 @@ jobs:
           git add -A
           git commit -m "Unzip game files" || exit 0
           git push
-
