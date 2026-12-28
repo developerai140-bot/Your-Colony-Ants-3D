@@ -1,37 +1,32 @@
-
-name: Auto Extract ZIP
-
+name: Unzip archive
 on:
   push:
-    paths:
-      - '**.zip'
-
-permissions:
-  contents: write
-
+    branches: [ main ]
 jobs:
-  extract:
+  unzip:
     runs-on: ubuntu-latest
-
+    permissions:
+      contents: write
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref_name }}
-
-      - name: Extract ZIP files
+      - uses: actions/checkout@v4
+      - name: Extract any zip in root
         run: |
-          while IFS= read -r -d '' file; do
-            unzip -o "$file" -d . \
-              -x ".github/workflows/*" "*/.github/workflows/*"
-            rm "$file"
-          done < <(find . -type f -name "*.zip" \
-            -not -path "./.git/*" -print0)
-
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -eq 0 ]; then
+            echo "No zip files found"
+            exit 0
+          fi
+          for z in "${zips[@]}"; do
+            unzip -o "$z"
+            rm -f "$z"
+          done
       - name: Commit extracted files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Automatically extract ZIP files" || exit 0
+          git commit -m "Unzip game files" || exit 0
           git push
+          
+
